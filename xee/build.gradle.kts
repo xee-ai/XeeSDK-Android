@@ -1,7 +1,11 @@
 plugins {
     id("com.android.library")
     id("org.jetbrains.kotlin.android")
+    id("maven-publish")
 }
+
+group = "ai.xee"
+version = "0.1.0-preview"
 
 android {
     namespace = "ai.xee.sdk"
@@ -16,6 +20,9 @@ android {
     }
     kotlinOptions {
         jvmTarget = "11"
+    }
+    publishing {
+        singleVariant("release") { withSourcesJar() }
     }
     testOptions {
         unitTests.isReturnDefaultValues = true
@@ -36,4 +43,15 @@ dependencies {
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
     testImplementation("org.json:json:20240303")
     testImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            create<MavenPublication>("release") {
+                from(components["release"])
+                artifactId = "xee-android"
+            }
+        }
+    }
 }

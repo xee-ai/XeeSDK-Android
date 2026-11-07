@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Defaults the docs' samples read when Xee has no value: the String Catalog's job on iOS. -->
+    <string name="welcome_title">Trade smarter</string>
+    <string name="unlock_everything">Unlock everything</string>
+</resources>

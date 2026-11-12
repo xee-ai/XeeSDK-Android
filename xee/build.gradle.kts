@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "ai.xee"
-version = "0.1.0-preview"
+version = "0.1.0"
 
 android {
     namespace = "ai.xee.sdk"

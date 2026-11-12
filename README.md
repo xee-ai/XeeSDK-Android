@@ -17,7 +17,7 @@ Needs JDK 17 and the Android SDK.
 
 ```bash
 ./gradlew :xee:testDebugUnitTest          # unit tests, no device
-./gradlew :xee:publishToMavenLocal        # ai.xee:xee-android:0.1.0-preview in ~/.m2
+./gradlew :xee:publishToMavenLocal        # ai.xee:xee-android:0.1.0 in ~/.m2
 scripts/audit.sh                          # no upstream name outside LICENSE
 python3 scripts/check-doc-snippets.py ../../xee-skills/plugin/skills/xee-docs/docs
 ```

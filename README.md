@@ -1,6 +1,6 @@
 # XeeSDK-Android
 
-Android SDK for the Xee subscription server, in preview. It builds on MIT-licensed open-source code; `LICENSE` carries the upstream copyright notice.
+Android SDK for the Xee subscription server. It builds on MIT-licensed open-source code; `LICENSE` carries the upstream copyright notice.
 
 - Module `xee`: Kotlin, Play Billing 9.1, Android 6 (API 23) and later. `example`: an app that shows a paywall, buys and restores.
 - Public keys start with `xee_`. Requests send `Authorization: Api-Key <key>` and `xee-*` headers.

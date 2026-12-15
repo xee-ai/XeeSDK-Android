@@ -51,6 +51,26 @@ afterEvaluate {
             create<MavenPublication>("release") {
                 from(components["release"])
                 artifactId = "xee-android"
+                pom {
+                    name.set("Xee Android SDK")
+                    description.set("Google Play subscriptions, paywalls, views and events for apps that use Xee.")
+                    url.set("https://github.com/xee-ai/XeeSDK-Android")
+                    licenses {
+                        license {
+                            name.set("MIT License")
+                            url.set("https://github.com/xee-ai/XeeSDK-Android/blob/main/LICENSE")
+                        }
+                    }
+                    scm { url.set("https://github.com/xee-ai/XeeSDK-Android") }
+                }
+            }
+        }
+        // The Maven repository served at https://www.xee.ai/maven: `./gradlew :xee:publishReleasePublicationToSiteRepository`,
+        // then copy build/site-maven into the website's maven/ folder.
+        repositories {
+            maven {
+                name = "site"
+                url = uri(rootProject.layout.buildDirectory.dir("site-maven"))
             }
         }
     }

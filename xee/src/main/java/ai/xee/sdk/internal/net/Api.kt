@@ -24,6 +24,7 @@ internal class Api(private val http: Http, private val keyPrefix: String) {
             addProperty("purchase_token", report.token)
             addProperty("product_id", report.productId)
             addProperty("is_subscription", report.isSubscription)
+            addProperty("is_restore", report.isRestore)
             report.orderId?.let { addProperty("order_id", it) }
             report.variationId?.let { addProperty("variation_id", it) }
         }
@@ -66,4 +67,5 @@ internal data class PurchaseReport(
     val isSubscription: Boolean,
     val orderId: String?,
     val variationId: String?,
+    val isRestore: Boolean = false,
 )

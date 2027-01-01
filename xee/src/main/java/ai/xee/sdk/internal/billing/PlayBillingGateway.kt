@@ -186,12 +186,15 @@ internal fun replacementMode(mode: XeeReplacement.Mode): Int = when (mode) {
     XeeReplacement.Mode.DEFERRED -> BillingFlowParams.SubscriptionUpdateParams.ReplacementMode.DEFERRED
 }
 
-/** One sellable thing per base plan: its first offer Google gives this person (offers come before the plain plan when set up that way). */
+/** The offer to sell of a base plan's: one with a free trial when this person is eligible for one, else Google's first. */
+internal fun <T> pickOffer(offers: List<T>, freeTrial: (T) -> Boolean): T = offers.firstOrNull(freeTrial) ?: offers.first()
+
+/** One sellable thing per base plan, with the offer [pickOffer] chooses. Google lists only offers this person may take. */
 internal fun toStoreProducts(d: ProductDetails): List<StoreProduct> {
     val offers = d.subscriptionOfferDetails
     if (offers != null) {
         return offers.groupBy { it.basePlanId }.map { (plan, list) ->
-            val offer = list.first()
+            val offer = pickOffer(list) { o -> o.pricingPhases.pricingPhaseList.any { it.priceAmountMicros == 0L } }
             val phases = offer.pricingPhases.pricingPhaseList
             val paid = phases.lastOrNull { it.priceAmountMicros > 0 } ?: phases.last()
             StoreProduct(

@@ -24,13 +24,28 @@ internal class ProfileManager(
     val profileId: String get() = storage.profileId
     val accountToken: String get() = storage.accountToken
 
+    /** Who the device is on, once any `identify` or logout under way has finished. */
+    suspend fun settledId(): String = lock.withLock { storage.profileId }
+
+    /**
+     * Takes in the answer to a purchase report made as [sentAs]. The device may have moved to another profile since: that
+     * answer is about someone else, so it must not move the device back.
+     */
+    suspend fun adoptReport(json: String, sentAs: String): ProfileAnswer = lock.withLock {
+        if (storage.profileId == sentAs) return@withLock adopt(json)
+        val answer = decodeProfile(json)
+        answer.copy(profile = saved() ?: answer.profile)
+    }
+
     /** The saved profile, for when the server cannot be reached. */
     fun saved(): XeeProfile? = storage.profileJson?.let { runCatching { decodeProfile(it).profile }.getOrNull() }
 
-    suspend fun sync(customerUserId: String? = storage.customerUserId, parameters: XeeProfileParameters? = null): XeeProfile = lock.withLock {
-        val body = profileBody(storage.profileId, customerUserId, storage.accountToken, meta(), parameters)
+    suspend fun sync(customerUserId: String? = null, parameters: XeeProfileParameters? = null): XeeProfile = lock.withLock {
+        // Read under the lock: an `identify` that ran while this call waited must not be undone by the ID from before it.
+        val customer = customerUserId ?: storage.customerUserId
+        val body = profileBody(storage.profileId, customer, storage.accountToken, meta(), parameters)
         val json = api.saveProfile(storage.profileId, body)
-        customerUserId?.let { storage.customerUserId = it }
+        customer?.let { storage.customerUserId = it }
         adopt(json).profile
     }
 

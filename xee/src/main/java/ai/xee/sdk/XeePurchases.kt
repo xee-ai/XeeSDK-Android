@@ -12,7 +12,7 @@ class XeePaywallVariantProduct internal constructor(
     val productType: String?,
     /** Google's own product, for anything this class does not cover. */
     val productDetails: ProductDetails?,
-    /** Which offer of the base plan is sold: the first the person qualifies for. */
+    /** Which offer of the base plan is sold: a free trial when the person is eligible, else Google's first. */
     internal val offerToken: String?,
     val localizedPrice: String?,
     val priceAmountMicros: Long?,

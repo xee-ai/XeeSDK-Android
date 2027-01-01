@@ -54,7 +54,7 @@ object Xee {
 
     private fun startUp(c: Core) {
         c.scope.launch {
-            runCatching { c.profiles.sync(c.config.customerUserId ?: c.storage.customerUserId) }
+            runCatching { c.profiles.sync(c.config.customerUserId) }
                 .onFailure { Log.w("The first sync waits: ${it.message}") }
             c.purchases.retryUnverified()
             c.events.flush()

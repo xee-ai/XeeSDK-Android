@@ -99,7 +99,7 @@ internal class PurchaseFlow(
         var failure: XeeError? = null
         for (p in purchases) {
             try {
-                last = report(p, null, false).first
+                last = report(p, null, false, isRestore = true).first
             } catch (e: XeeError) {
                 failure = e
             }
@@ -122,10 +122,12 @@ internal class PurchaseFlow(
         }
     }
 
-    private suspend fun report(p: StorePurchase, variationId: String?, consumable: Boolean): Pair<XeeProfile, Boolean> {
+    /** [isRestore]: the person asked for it, so the server may move the purchase here if the app allows that. */
+    private suspend fun report(p: StorePurchase, variationId: String?, consumable: Boolean, isRestore: Boolean = false): Pair<XeeProfile, Boolean> {
         remember(p)
-        val json = api.validatePurchase(PurchaseReport(profiles.profileId, p.token, p.productId, p.isSubscription, p.orderId, variationId))
-        val answer = profiles.adopt(json)
+        val id = profiles.settledId()
+        val json = api.validatePurchase(PurchaseReport(id, p.token, p.productId, p.isSubscription, p.orderId, variationId, isRestore))
+        val answer = profiles.adoptReport(json, id)
         if (answer.verified) {
             forget(p.token)
             if (consumable) {

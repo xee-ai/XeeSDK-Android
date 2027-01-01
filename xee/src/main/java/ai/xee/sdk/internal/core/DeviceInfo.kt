@@ -52,7 +52,7 @@ internal class DeviceInfo(private val context: Context, private val deviceId: ()
     }
 }
 
-internal const val XEE_SDK_VERSION = "0.1.0"
+internal const val XEE_SDK_VERSION = "0.1.1"
 
 /** A language the person's app asked for, or the device's. */
 internal fun requestLocale(asked: String?, device: String): String =
